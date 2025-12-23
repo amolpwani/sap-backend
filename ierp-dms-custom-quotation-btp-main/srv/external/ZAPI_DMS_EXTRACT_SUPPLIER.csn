@@ -1,0 +1,105 @@
+{
+ "meta": {
+  "creator": "cds-dk 9.4.3"
+ },
+ "$version": "2.0",
+ "definitions": {
+  "ZAPI_DMS_EXTRACT_SUPPLIER": {
+   "kind": "service",
+   "@cds.external": true,
+   "@Aggregation.ApplySupported.Transformations": [
+    "aggregate",
+    "groupby",
+    "filter"
+   ],
+   "@Aggregation.ApplySupported.Rollup": {
+    "#": "None"
+   },
+   "@Common.ApplyMultiUnitBehaviorForSortingAndFiltering": true,
+   "@Capabilities.FilterFunctions": [
+    "eq",
+    "ne",
+    "gt",
+    "ge",
+    "lt",
+    "le",
+    "and",
+    "or",
+    "contains",
+    "startswith",
+    "endswith",
+    "any",
+    "all"
+   ],
+   "@Capabilities.SupportedFormats": [
+    "application/json",
+    "application/pdf"
+   ],
+   "@PDF.Features.DocumentDescriptionReference": "../../../../default/iwbep/common/0001/$metadata",
+   "@PDF.Features.DocumentDescriptionCollection": "MyDocumentDescriptions",
+   "@PDF.Features.ArchiveFormat": true,
+   "@PDF.Features.Border": true,
+   "@PDF.Features.CoverPage": true,
+   "@PDF.Features.FitToPage": true,
+   "@PDF.Features.FontName": true,
+   "@PDF.Features.FontSize": true,
+   "@PDF.Features.Margin": true,
+   "@PDF.Features.Padding": true,
+   "@PDF.Features.Signature": true,
+   "@PDF.Features.HeaderFooter": true,
+   "@PDF.Features.ResultSizeDefault": 20000,
+   "@PDF.Features.ResultSizeMaximum": 20000,
+   "@Capabilities.KeyAsSegmentSupported": true,
+   "@Capabilities.AsynchronousRequestsSupported": true
+  },
+  "ZAPI_DMS_EXTRACT_SUPPLIER.ZCDSC_DMS_5_DIGIT_SUPPLIER": {
+   "kind": "entity",
+   "@cds.external": true,
+   "@cds.persistence.skip": true,
+   "elements": {
+    "Supplier5": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.Label": "5 Digit Supplier",
+     "@Common.IsUpperCase": true,
+     "@Common.Heading": "Supplier",
+     "@Common.QuickInfo": "Account Number of Supplier"
+    },
+    "Supplier4": {
+     "key": true,
+     "type": "cds.String",
+     "length": 10,
+     "notNull": true,
+     "@Common.Label": "4 Digit Supplier",
+     "@Common.IsUpperCase": true,
+     "@Common.Heading": "Reference to other supplier",
+     "@Common.QuickInfo": "Reference to other supplier"
+    },
+    "PurchaseOrg": {
+     "key": true,
+     "type": "cds.String",
+     "length": 4,
+     "notNull": true,
+     "@Common.Label": "Purchasing Org",
+     "@Common.IsUpperCase": true,
+     "@Common.Heading": "POrg",
+     "@Common.QuickInfo": "Purchasing Organization"
+    },
+    "FullName": {
+     "type": "cds.String",
+     "length": 71,
+     "notNull": true,
+     "@Common.Label": "5 Digit Supplier Name"
+    }
+   },
+   "@Common.Label": "5 Digit Supplier",
+   "@Capabilities.SearchRestrictions.Searchable": false,
+   "@Capabilities.InsertRestrictions.Insertable": false,
+   "@Capabilities.DeleteRestrictions.Deletable": false,
+   "@Capabilities.UpdateRestrictions.Updatable": false,
+   "@Capabilities.UpdateRestrictions.QueryOptions.SelectSupported": true
+  }
+ }
+}

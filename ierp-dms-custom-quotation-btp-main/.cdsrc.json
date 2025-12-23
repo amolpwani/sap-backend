@@ -1,0 +1,41 @@
+{
+  "build": {
+    "target": "gen",
+    "tasks": [
+      {
+        "src": "db",
+        "for": "hana",
+        "options": {
+          "model": [
+            "db",
+            "srv"
+          ]
+        }
+      },
+      {
+        "src": "srv",
+        "for": "java",
+        "options": {
+          "model": [
+            "db",
+            "srv"
+          ]
+        }
+      }
+    ]
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "hana"
+      },
+      "ZAPI_DMS_EXTRACT_SUPPLIER": {
+        "kind": "odata-v4",
+        "model": "srv/src/main/resources/external/ZAPI_DMS_EXTRACT_SUPPLIER",
+        "credentials": {
+          "destination": "S4HANA_DEST"
+        }
+      }
+    }
+  }
+}

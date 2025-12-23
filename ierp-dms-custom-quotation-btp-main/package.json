@@ -1,0 +1,46 @@
+{
+  "name": "ierp-dms-custom-quotation-btp",
+  "devDependencies": {
+    "@sap/cds-dk": "^9.4.1"
+  },
+  "dependencies": {
+    "@cap-js/hana": "^2.4.1",
+    "@sap/cds": "^9.5.2",
+    "@sap/hana-client": "^2.26.26"
+  },
+  "cds": {
+    "build": {
+      "target": ".",
+      "tasks": [
+        {
+          "src": "srv",
+          "for": "java",
+          "options": {
+            "model": [
+              "db",
+              "srv",
+              "srv/external"
+            ]
+          }
+        }
+      ]
+    },
+    "requires": {
+      "ZAPI_DMS_EXTRACT_SUPPLIER": {
+        "kind": "odata",
+        "model": "srv/external/ZAPI_DMS_EXTRACT_SUPPLIER"
+      },
+      "db": {
+        "[development]": {
+          "kind": "sqlite",
+          "credentials": {
+            "url": "sqlite.db"
+          }
+        },
+        "[production]": {
+          "kind": "hana-cloud"
+        }
+      }
+    }
+  }
+}
